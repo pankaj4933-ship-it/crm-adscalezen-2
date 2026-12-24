@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { createRazorpayOrder, RAZORPAY_KEY_ID } from '@/lib/razorpay';
+import {
+  calculatePayableBreakdown,
+  TERMS_VERSION,
+} from '@/lib/payments/config';
+import { extractRequestMeta } from '@/lib/payments/proof';
 import type { Plan } from '@/lib/subscription/types';
 
 export async function POST(request: Request) {
@@ -38,7 +43,22 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json();
-  const { plan_id, billing_cycle = 'monthly' } = body;
+  const {
+    plan_id,
+    billing_cycle = 'monthly',
+    consent_accepted,
+    terms_version,
+  } = body;
+
+  if (consent_accepted !== true) {
+    return NextResponse.json(
+      {
+        error:
+          'You must agree to the Terms & Conditions and Privacy Policy before proceeding to payment.',
+      },
+      { status: 400 }
+    );
+  }
 
   if (!plan_id) {
     return NextResponse.json({ error: 'plan_id is required' }, { status: 400 });
@@ -63,20 +83,29 @@ export async function POST(request: Request) {
     );
   }
 
-  const amountInInr =
+  const baseAmountInr =
     billing_cycle === 'yearly'
       ? plan.price_yearly_inr || Math.round((plan.price_inr || 299) * 12 * 0.9)
       : plan.price_monthly_inr || plan.price_inr || 299;
 
+  const breakdown = calculatePayableBreakdown(baseAmountInr);
+  const reqMeta = extractRequestMeta(request);
+
   try {
     const receipt = `rcpt_${profile.account_id.replace(/-/g, '').slice(0, 10)}_${Date.now()}`;
 
-    const order = await createRazorpayOrder(amountInInr, receipt, {
+    const order = await createRazorpayOrder(breakdown.totalPayable, receipt, {
       account_id: profile.account_id,
       user_id: user.id,
       plan_id: plan.id,
       plan_name: plan.name,
       billing_cycle,
+      base_amount_inr: String(breakdown.baseAmount),
+      fee_tax_buffer_inr: String(breakdown.platformFeeBuffer),
+      total_payable_inr: String(breakdown.totalPayable),
+      consent_accepted: 'true',
+      terms_version: String(terms_version || TERMS_VERSION).slice(0, 40),
+      consent_ip: reqMeta.ipAddress.slice(0, 64),
     });
 
     return NextResponse.json({
@@ -86,6 +115,8 @@ export async function POST(request: Request) {
       key_id: RAZORPAY_KEY_ID,
       plan_name: plan.name,
       billing_cycle,
+      breakdown,
+      terms_version: TERMS_VERSION,
       user_details: {
         name: profile.full_name || '',
         email: profile.email || user.email || '',

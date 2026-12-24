@@ -224,10 +224,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         const error = result.error;
         console.error("[AuthProvider] fetchProfile error:", {
-          message: error.message,
-          details: error.details,
-          hint: error.hint,
-          code: error.code,
+          message: error?.message,
+          details: error?.details,
+          hint: error?.hint,
+          code: error?.code,
         });
         // One hiccup here used to lock the session read-only for good:
         // the profile stayed null, so every `useCan` gate answered
@@ -238,7 +238,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           continue;
         }
         lastFetchedUserIdRef.current = null;
-        setStatusDetail(error.message);
+        setStatusDetail(error?.message ?? "Failed to load profile");
         return;
       }
 

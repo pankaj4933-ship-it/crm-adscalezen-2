@@ -171,26 +171,23 @@ export default function LandingPage() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-600">
-            <Link href="/" className="hover:text-purple-600 transition-colors">
+          <nav className="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-600">
+            <Link href="/" className="hover:text-purple-600 transition-colors whitespace-nowrap">
               Home
             </Link>
-            <a href="#services" className="hover:text-purple-600 transition-colors">
-              Services
-            </a>
-            <Link href="/about" className="hover:text-purple-600 transition-colors">
+            <Link href="/meta-ads-setup" className="hover:text-purple-600 transition-colors whitespace-nowrap">
+              Meta Ads Setup Service
+            </Link>
+            <Link href="/quality-leads" className="hover:text-purple-600 transition-colors whitespace-nowrap">
+              Quality Leads Buying
+            </Link>
+            <Link href="/about" className="hover:text-purple-600 transition-colors whitespace-nowrap">
               About Us
             </Link>
-            <Link href="/subscription" className="hover:text-purple-600 transition-colors">
+            <Link href="/subscription" className="hover:text-purple-600 transition-colors whitespace-nowrap">
               Pricing
             </Link>
-            <a href="#testimonials" className="hover:text-purple-600 transition-colors">
-              Testimonials
-            </a>
-            <a href="#contact" className="hover:text-purple-600 transition-colors">
-              Contact Us
-            </a>
-            <Link href="/privacy-policy" className="hover:text-purple-600 transition-colors">
+            <Link href="/privacy-policy" className="hover:text-purple-600 transition-colors whitespace-nowrap">
               Privacy Policy
             </Link>
           </nav>
@@ -246,6 +243,20 @@ export default function LandingPage() {
               className="text-slate-800 font-medium py-1.5 hover:text-purple-600"
             >
               Home
+            </Link>
+            <Link
+              href="/meta-ads-setup"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-slate-800 font-medium py-1.5 hover:text-purple-600"
+            >
+              Meta Ads Setup Service
+            </Link>
+            <Link
+              href="/quality-leads"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-slate-800 font-medium py-1.5 hover:text-purple-600"
+            >
+              Quality Leads Buying
             </Link>
             <a
               href="#services"
@@ -615,7 +626,7 @@ export default function LandingPage() {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-slate-800">Clear &amp; Predictable Subscriptions</h4>
-                  <p className="text-xs text-slate-600 mt-0.5">No hidden charges or surprise surcharges. Everything clearly stated in your plan.</p>
+                  <p className="text-xs text-slate-600 mt-0.5">No undisclosed internal surcharges beyond displayed Razorpay gateway/settlement fee and applicable GST buffer.</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
@@ -791,6 +802,16 @@ export default function LandingPage() {
               <li>
                 <Link href="/" className="hover:text-purple-600 transition-colors">
                   Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/meta-ads-setup" className="hover:text-purple-600 transition-colors">
+                  Meta Ads Setup Service
+                </Link>
+              </li>
+              <li>
+                <Link href="/quality-leads" className="hover:text-purple-600 transition-colors">
+                  Quality Leads Buying
                 </Link>
               </li>
               <li>

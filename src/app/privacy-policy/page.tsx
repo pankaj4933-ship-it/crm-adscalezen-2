@@ -162,7 +162,7 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="mt-4 text-base text-slate-600 max-w-3xl">
-          Effective Date: Last updated October 2026. This Privacy Policy describes how AdScale Zen collects, handles, stores, and processes your information when using our website and services.
+          Effective Date: Last updated December 2026 (Policy Version v2.0-2026-12). This Privacy Policy describes how AdScale Zen collects, handles, stores, and processes your information when using our website and paid services.
         </p>
       </section>
 
@@ -279,16 +279,57 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* Section 9 */}
+          <section className="space-y-4 p-6 rounded-2xl bg-purple-50/60 border border-purple-200">
+            <h2 className="text-xl font-bold text-purple-950">9. Service-Specific Disclosures (Meta Ads Setup &amp; Quality Leads Buying)</h2>
+            <div className="space-y-3 text-sm text-slate-800">
+              <div>
+                <h3 className="font-bold text-slate-900">a) Meta Ads Setup Service (One-Time Setup Only)</h3>
+                <p>
+                  Our Meta Ads Setup packages (7 Days, 15 Days, Monthly, Lifetime) are strictly <strong>one-time setup services only</strong> with <strong>NO recurring or ongoing ad management</strong>. Setups run for the selected duration (7d/15d/1m/lifetime). For Lifetime Setup and all campaigns, the customer adds and controls their own Meta advertising budget directly inside Meta.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900">b) Quality Leads Buying (₹15/lead base packages)</h3>
+                <p>
+                  Lead quality and conversion rates depend on <strong>Meta policies and individual buyer behavior</strong>. There is <strong>NO refund if full leads are delivered</strong>. A <strong>partial refund applies ONLY for undelivered leads</strong> (pro-rata based on the undelivered lead count).
+                </p>
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900">c) Platform Fee &amp; Tax (GST) Buffer Disclosure</h3>
+                <p>
+                  All paid services (Meta Ads Setup Service, Quality Leads Buying, and Subscriptions) apply a configurable Razorpay payment gateway platform fee + tax (GST) buffer on top of the base price, transparently shown before checkout as <strong>Base Price + Platform Fee/Tax Buffer = Total Payable</strong>.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900">d) Strict Non-Refundable Policy &amp; 7-Hour Exception Window</h3>
+                <p>
+                  Once access to services, API credentials/endpoints, or the leads sheet/delivery is granted—or once setup/delivery is initiated—payments are <strong>strictly non-refundable</strong>. Refund or escalation requests must be raised <strong>within 7 hours of payment with proof</strong>. Refunds apply <strong>ONLY</strong> for a reasonable, verifiable non-delivery/no-access case (or verified undelivered lead balance if approved by admin). Change of mind, dissatisfaction, or post-delivery claims do not qualify. See our full{" "}
+                  <Link href="/refund-policy" className="text-purple-700 font-bold underline">
+                    Refund &amp; Cancellation Policy
+                  </Link>
+                  .
+                </p>
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900">e) Audit Proof Logging</h3>
+                <p>
+                  On every verified payment, we securely log consent &amp; audit proof: <strong>Invoice #, Payment ID, Order ID, signature_verified, IST timestamp, IP address, User-Agent, package, base amount, fee/tax buffer, total paid, and policy_version (v2.0-2026-12)</strong>, and issue a downloadable PDF &amp; email invoice.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Section 10 */}
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">9. Changes to this Privacy Policy</h2>
+            <h2 className="text-xl font-bold text-slate-900">10. Changes to this Privacy Policy</h2>
             <p>
               We may revise this Privacy Policy periodically to reflect technological adjustments, new platform features, or regulatory requirements. Updates will be published on this page with an updated revision date.
             </p>
           </section>
 
-          {/* Section 10 */}
+          {/* Section 11 */}
           <section className="space-y-3 pt-4 border-t border-slate-200">
-            <h2 className="text-xl font-bold text-slate-900">10. Contact Us</h2>
+            <h2 className="text-xl font-bold text-slate-900">11. Contact Us</h2>
             <p>If you have any questions or data inquiries regarding this policy, please contact us:</p>
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-sm font-medium text-slate-800">
               <div className="font-bold text-slate-900">AdScale Zen</div>

@@ -1,6 +1,15 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { verifyRazorpaySignature } from '@/lib/razorpay';
+import {
+  calculatePayableBreakdown,
+  TERMS_VERSION,
+} from '@/lib/payments/config';
+import {
+  buildPaymentAuditProof,
+  extractRequestMeta,
+  recordAndNotifyPaymentProof,
+} from '@/lib/payments/proof';
 
 export async function POST(request: Request) {
   const supabase = await createClient();
@@ -31,11 +40,20 @@ export async function POST(request: Request) {
     razorpay_signature,
     plan_id,
     billing_cycle = 'monthly',
+    consent_accepted,
+    terms_version,
   } = body;
 
   if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature || !plan_id) {
     return NextResponse.json(
       { error: 'Missing required payment verification parameters' },
+      { status: 400 }
+    );
+  }
+
+  if (consent_accepted !== true) {
+    return NextResponse.json(
+      { error: 'Consent acceptance is required for payment verification.' },
       { status: 400 }
     );
   }
@@ -122,6 +140,37 @@ export async function POST(request: Request) {
     );
   }
 
+  const baseAmountInr =
+    billing_cycle === 'yearly'
+      ? plan.price_yearly_inr || Math.round((plan.price_inr || 299) * 12 * 0.9)
+      : plan.price_monthly_inr || plan.price_inr || 299;
+  const breakdown = calculatePayableBreakdown(baseAmountInr);
+  const reqMeta = extractRequestMeta(request);
+
+  const proof = buildPaymentAuditProof({
+    serviceType: 'subscription',
+    packageId: String(plan.id),
+    packageName: `${plan.name} (${billing_cycle === 'yearly' ? 'Yearly' : 'Monthly'})`,
+    razorpayPaymentId: String(razorpay_payment_id),
+    razorpayOrderId: String(razorpay_order_id),
+    customerName: profile.full_name || 'Customer',
+    customerEmail: profile.email || user.email || '',
+    baseAmount: breakdown.baseAmount,
+    feeTaxBuffer: breakdown.platformFeeBuffer,
+    totalPaid: breakdown.totalPayable,
+    feePercent: breakdown.feePercent,
+    gstOnFeePercent: breakdown.gstOnFeePercent,
+    ipAddress: reqMeta.ipAddress,
+    userAgent: reqMeta.userAgent,
+    termsVersion: String(terms_version || TERMS_VERSION),
+    metadata: { billing_cycle, account_id: profile.account_id },
+  });
+
+  const persistence = await recordAndNotifyPaymentProof(proof, {
+    userId: user.id,
+    accountId: profile.account_id,
+  });
+
   return NextResponse.json({
     success: true,
     message: `Payment successful! Your ${plan.name} subscription is now active.`,
@@ -130,5 +179,7 @@ export async function POST(request: Request) {
     order_id: razorpay_order_id,
     plan_name: plan.name,
     billing_cycle,
+    proof,
+    persistence,
   });
 }

@@ -162,7 +162,7 @@ export default function TermsAndConditionsPage() {
           Terms &amp; Conditions
         </h1>
         <p className="mt-4 text-base text-slate-600 max-w-3xl">
-          Effective Date: Last updated October 2026. Please read these Terms &amp; Conditions carefully before engaging our services or accessing our platform at <strong>adscalezen.online</strong>.
+          Effective Date: Last updated December 2026 (Policy Version v2.0-2026-12). Please read these Terms &amp; Conditions carefully before engaging our services or accessing our platform at <strong>adscalezen.online</strong>.
         </p>
       </section>
 
@@ -272,11 +272,17 @@ export default function TermsAndConditionsPage() {
             </p>
           </section>
 
-          {/* 13. Advertising Services */}
+          {/* 13. Advertising Services & One-Time Setup */}
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">13. Advertising Services</h2>
+            <h2 className="text-xl font-bold text-slate-900">13. Meta Ads Setup Service (One-Time Only) &amp; Quality Leads Buying</h2>
             <p>
-              AdScale Zen provides campaign setup, creative direction, and media buying management. Media spend is billed directly by the advertising platform (e.g., Meta Ads, Google Ads) to the client&apos;s own payment method and is entirely distinct from AdScale Zen agency fees.
+              <strong>Meta Ads Setup Service:</strong> All Meta Ads Setup packages (7 Days Setup, 15 Days Setup, Monthly Setup, and Lifetime Setup) are strictly <strong>one-time setup services with NO recurring or ongoing ad management</strong>. Each setup runs for the selected duration (7d/15d/1m/lifetime). Media spend is billed directly by Meta to the client&apos;s own payment method; for Lifetime Setup and all plans, the user adds and manages their own ad budget.
+            </p>
+            <p>
+              <strong>Quality Leads Buying:</strong> Lead packs are priced from a ₹15/lead base rate (100, 300, 400, 700, 1,000, and 1,500 leads). Lead quality and conversion depend strictly on <strong>Meta policies and buyer behavior</strong>. There is <strong>NO refund if full leads are delivered</strong>. A <strong>partial refund applies ONLY for undelivered leads</strong>.
+            </p>
+            <p>
+              <strong>Platform Fee &amp; Tax (GST) Buffer:</strong> For both services and all paid plans, checkout displays a configurable Razorpay platform fee + tax (GST) buffer on top of the base price as <strong>Base Price + Platform Fee/Tax Buffer = Total Payable</strong>.
             </p>
           </section>
 
@@ -340,13 +346,19 @@ export default function TermsAndConditionsPage() {
 
           {/* 20. Refund & Cancellation */}
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">20. Refund &amp; Cancellation</h2>
+            <h2 className="text-xl font-bold text-slate-900">20. Refund, Cancellation, 7-Hour Window &amp; Mandatory Consent Audit Proof</h2>
             <p>
               All subscription cancellations and refund evaluations are strictly governed by our dedicated{" "}
               <Link href="/refund-policy" className="text-purple-600 font-bold underline">
                 Refund &amp; Cancellation Policy
               </Link>
-              . Payments made for activated services and resource allocations are non-refundable, subject to applicable law.
+              . <strong>Strict Non-Refundable Policy:</strong> Once access to services, API credentials/endpoints, or the leads sheet/delivery is granted—or once setup/delivery is initiated—payments are <strong>strictly non-refundable</strong>.
+            </p>
+            <p>
+              <strong>7-Hour Exception Window:</strong> Refund or escalation requests must be raised <strong>within 7 hours of payment with proof</strong>. Refunds apply <strong>ONLY</strong> for a reasonable, verifiable non-delivery/no-access case (or verified undelivered lead balance if approved by admin). Change of mind, dissatisfaction, or post-delivery claims do not qualify.
+            </p>
+            <p>
+              On every verified payment, AdScale Zen records an immutable consent &amp; audit proof (Invoice #, Payment ID, Order ID, <strong>signature_verified</strong>, IST timestamp, IP address, User-Agent, package, base amount, fee/tax buffer, total paid, and <strong>policy_version: v2.0-2026-12</strong>) and provides an automated email invoice and downloadable PDF receipt.
             </p>
           </section>
 

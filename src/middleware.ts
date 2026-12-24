@@ -2,6 +2,17 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
 export async function middleware(request: NextRequest) {
+  // Force HTTPS & canonical host (301 redirect) for adscalezen.online
+  const host = (request.headers.get('host') || request.nextUrl.host || '').toLowerCase();
+  const forwardedProto = (request.headers.get('x-forwarded-proto') || '').split(',')[0].trim().toLowerCase();
+  const isProdDomain = host === 'adscalezen.online' || host === 'www.adscalezen.online';
+  if (isProdDomain && (forwardedProto === 'http' || host === 'www.adscalezen.online')) {
+    const canonicalUrl = new URL(request.url);
+    canonicalUrl.protocol = 'https:';
+    canonicalUrl.host = 'adscalezen.online';
+    return NextResponse.redirect(canonicalUrl, 301);
+  }
+
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(

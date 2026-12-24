@@ -23,9 +23,21 @@ import {
   PhoneCall,
   CheckCircle2,
   PartyPopper,
+  Download,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { ConsentCheckbox } from '@/components/payments/consent-checkbox';
+import {
+  TERMS_VERSION,
+  calculatePayableBreakdown,
+  formatInr,
+} from '@/lib/payments/config';
+import { triggerInvoicePdfDownload } from '@/lib/payments/pdf-invoice';
+import {
+  proofToInvoiceData,
+  type PaymentAuditProof,
+} from '@/lib/payments/proof';
 import {
   Card,
   CardContent,
@@ -164,6 +176,7 @@ interface PurchaseSuccessData {
   paymentId: string;
   orderId: string;
   billingCycle: string;
+  proof?: PaymentAuditProof | null;
 }
 
 function SubscriptionContent() {
@@ -187,6 +200,8 @@ function SubscriptionContent() {
   const [modalBillingCycle, setModalBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
   const [submitting, setSubmitting] = useState(false);
   const [trialLoading, setTrialLoading] = useState(false);
+  const [consentChecked, setConsentChecked] = useState(false);
+  const [consentError, setConsentError] = useState(false);
   const [purchaseSuccessData, setPurchaseSuccessData] = useState<PurchaseSuccessData | null>(null);
 
   // Combine DB plans with fallbacks: exactly 3 paid plans (Starter, Growth, Enterprise)
@@ -220,10 +235,17 @@ function SubscriptionContent() {
   const handleOpenUpgrade = (plan: Plan) => {
     setSelectedPlanForUpgrade(plan);
     setModalBillingCycle(billingCycle);
+    setConsentChecked(false);
+    setConsentError(false);
   };
 
   const handlePayWithRazorpay = async () => {
     if (!selectedPlanForUpgrade) return;
+    if (!consentChecked) {
+      setConsentError(true);
+      toast.error('Please agree to Terms & Privacy Policy before proceeding.');
+      return;
+    }
     setSubmitting(true);
     try {
       const isLoaded = await loadRazorpayScript();
@@ -240,6 +262,8 @@ function SubscriptionContent() {
         body: JSON.stringify({
           plan_id: selectedPlanForUpgrade.id,
           billing_cycle: modalBillingCycle,
+          consent_accepted: true,
+          terms_version: TERMS_VERSION,
         }),
       });
 
@@ -270,6 +294,8 @@ function SubscriptionContent() {
                 razorpay_signature: response.razorpay_signature,
                 plan_id: selectedPlanForUpgrade.id,
                 billing_cycle: modalBillingCycle,
+                consent_accepted: true,
+                terms_version: TERMS_VERSION,
               }),
             });
 
@@ -290,6 +316,7 @@ function SubscriptionContent() {
               paymentId: response.razorpay_payment_id,
               orderId: response.razorpay_order_id,
               billingCycle: modalBillingCycle,
+              proof: verifyData.proof || null,
             });
 
             await refreshSubscription();
@@ -935,6 +962,51 @@ function SubscriptionContent() {
                   </span>
                 </div>
               </div>
+              {/* Price Breakdown with Razorpay Fee + Tax (GST) Buffer */}
+              {(() => {
+                const baseInr =
+                  modalBillingCycle === 'yearly'
+                    ? selectedPlanForUpgrade.price_yearly_inr ||
+                      Math.round((selectedPlanForUpgrade.price_inr || 299) * 12 * 0.9)
+                    : selectedPlanForUpgrade.price_monthly_inr ||
+                      selectedPlanForUpgrade.price_inr ||
+                      299;
+                const bd = calculatePayableBreakdown(baseInr);
+                return (
+                  <div className="rounded-lg border border-border bg-muted/30 p-3 text-xs space-y-1">
+                    <div className="flex justify-between text-muted-foreground">
+                      <span>Base Plan Price</span>
+                      <span className="font-medium text-foreground">
+                        {formatInr(bd.baseAmount)}
+                      </span>
+                    </div>
+                    <div className="flex justify-between text-muted-foreground">
+                      <span>
+                        Platform Fee &amp; GST Buffer ({bd.feePercent}% + {bd.gstOnFeePercent}% GST)
+                      </span>
+                      <span className="font-medium text-foreground">
+                        +{formatInr(bd.platformFeeBuffer)}
+                      </span>
+                    </div>
+                    <div className="flex justify-between pt-1.5 border-t border-border font-bold text-foreground">
+                      <span>Total Payable</span>
+                      <span className="text-emerald-400">{formatInr(bd.totalPayable)}</span>
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {/* Mandatory Unchecked Consent Checkbox */}
+              <ConsentCheckbox
+                id="sub-consent-checkbox"
+                checked={consentChecked}
+                onCheckedChange={(val) => {
+                  setConsentChecked(val);
+                  if (val) setConsentError(false);
+                }}
+                variant="dark"
+                error={consentError}
+              />
             </div>
           )}
 
@@ -950,15 +1022,15 @@ function SubscriptionContent() {
             <Button
               size="sm"
               onClick={handlePayWithRazorpay}
-              disabled={submitting}
-              className="bg-emerald-600 hover:bg-emerald-500 text-white font-medium"
+              disabled={submitting || !consentChecked}
+              className="bg-emerald-600 hover:bg-emerald-500 text-white font-medium disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {submitting ? (
                 <Loader2 className="h-4 w-4 animate-spin mr-1.5" />
               ) : (
                 <ShieldCheck className="h-4 w-4 mr-1.5" />
               )}
-              Pay with Razorpay & Activate
+              Pay with Razorpay &amp; Activate
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -1025,12 +1097,31 @@ function SubscriptionContent() {
               </div>
             )}
 
-            <Button
-              className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold"
-              onClick={() => setPurchaseSuccessData(null)}
-            >
-              Start Using Features
-            </Button>
+            <div className="flex flex-col gap-2 w-full">
+              {purchaseSuccessData?.proof && (
+                <Button
+                  variant="outline"
+                  className="w-full border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10 font-semibold gap-2"
+                  onClick={() => {
+                    if (purchaseSuccessData.proof) {
+                      triggerInvoicePdfDownload(
+                        proofToInvoiceData(purchaseSuccessData.proof)
+                      );
+                      toast.success('PDF invoice downloaded.');
+                    }
+                  }}
+                >
+                  <Download className="h-4 w-4" />
+                  Download PDF Invoice
+                </Button>
+              )}
+              <Button
+                className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold"
+                onClick={() => setPurchaseSuccessData(null)}
+              >
+                Start Using Features
+              </Button>
+            </div>
           </div>
         </DialogContent>
       </Dialog>

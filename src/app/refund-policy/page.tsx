@@ -163,7 +163,7 @@ export default function RefundPolicyPage() {
           Refund &amp; Cancellation Policy
         </h1>
         <p className="mt-4 text-base text-slate-600 max-w-3xl">
-          Effective Date: Last updated October 2026. This policy outlines billing, subscription renewals, service activations, and cancellation terms for digital marketing, automation, CRM, and technology services offered by AdScale Zen.
+          Effective Date: Last updated December 2026 (Policy Version v2.0-2026-12). This policy outlines billing, strict non-refundable rules, the 7-hour exception window, and cancellation terms for services offered by AdScale Zen.
         </p>
       </section>
 
@@ -172,11 +172,14 @@ export default function RefundPolicyPage() {
         <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-purple-900 to-indigo-950 text-white shadow-lg text-left">
           <div className="flex items-center gap-2 text-purple-300 text-xs font-bold uppercase tracking-wider mb-2">
             <Shield className="h-4 w-4" />
-            <span>Core Policy Statement</span>
+            <span>Core Policy Statement (v2.0-2026-12)</span>
           </div>
           <p className="text-base sm:text-lg font-medium leading-relaxed text-purple-50">
-            &ldquo;Unless otherwise required by applicable law or expressly agreed in writing, payments made for digital services, subscriptions, implementation, setup, consulting, advertising management, automation work or other services are non-refundable once the service has been activated, work has commenced, resources have been allocated or the service has been delivered.&rdquo;
+            &ldquo;Strict Non-Refundable Policy: Once access to services, API credentials/endpoints, or the leads sheet/delivery is granted—or once setup/delivery is initiated—payments are strictly non-refundable.&rdquo;
           </p>
+          <div className="mt-4 p-4 rounded-2xl bg-white/10 border border-white/20 text-sm text-purple-100 leading-relaxed">
+            <strong className="text-white">7-Hour Exception Window:</strong> Refund/escalation requests must be raised <strong>within 7 hours of payment with proof</strong>. Refunds apply <strong>ONLY</strong> for a reasonable, verifiable non-delivery/no-access case (or verified undelivered lead balance if approved by admin). <strong>Change of mind, dissatisfaction, or post-delivery claims do not qualify.</strong>
+          </div>
         </div>
       </section>
 
@@ -241,10 +244,12 @@ export default function RefundPolicyPage() {
 
           {/* 6. Non-Refundable Services */}
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">6. Non-Refundable Services</h2>
-            <p>The following categories are strictly non-refundable:</p>
+            <h2 className="text-xl font-bold text-slate-900">6. Non-Refundable Services &amp; Lead Delivery Rule</h2>
+            <p>The following categories are strictly non-refundable after consent and initiation:</p>
             <ul className="list-disc pl-6 space-y-1.5">
-              <li>Setup fees, initial onboarding charges, and custom developer hours.</li>
+              <li><strong>Meta Ads Setup Service:</strong> One-time setup fees (7d / 15d / Monthly / Lifetime), initial onboarding charges, and custom developer hours. No ongoing management is included.</li>
+              <li><strong>Quality Leads Buying:</strong> Lead quality depends on Meta policies and buyer behavior. <strong>NO refund is issued if full leads are delivered.</strong> A <strong>partial refund applies ONLY for undelivered leads</strong> (calculated pro-rata on the undelivered base lead value).</li>
+              <li><strong>Platform Fee &amp; Tax (GST) Buffer:</strong> Razorpay gateway platform fee and GST buffers disclosed at checkout are non-refundable once processed.</li>
               <li>Partially consumed subscription periods or unused monthly message credits.</li>
               <li>Direct advertising spend disbursed to ad networks (Meta, Google).</li>
               <li>Domain registrations, hosting fees, or customized third-party licenses.</li>

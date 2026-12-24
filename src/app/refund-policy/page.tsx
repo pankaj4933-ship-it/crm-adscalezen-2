@@ -380,7 +380,7 @@ export default function RefundPolicyPage() {
                   </svg>
                 </a>
                 <a
-                  href="https://www.instagram.com/adscalezen?stkn=aXg1amNieXJuMjQ0"
+                  href="https://www.instagram.com/adscalezen.online?cnvx=MWIwa3NvaXVvOHp2Mw=="
                   target="_blank"
                   rel="noopener noreferrer"
                   className="h-9 w-9 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 hover:opacity-90 text-white flex items-center justify-center shadow-xs hover:scale-105 transition-all"
@@ -414,7 +414,7 @@ export default function RefundPolicyPage() {
               <span>WhatsApp</span>
             </a>
             <a
-              href="https://www.instagram.com/adscalezen?stkn=aXg1amNieXJuMjQ0"
+              href="https://www.instagram.com/adscalezen.online?cnvx=MWIwa3NvaXVvOHp2Mw=="
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold transition-colors text-xs border border-rose-200"

@@ -23,6 +23,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ADSCALEZEN_LOGO_B64 } from "@/lib/brand-assets";
 import { OrbitalEcosystemHero } from "@/components/marketing/orbital-ecosystem-hero";
+import { FounderCeoSpotlight } from "@/components/marketing/founder-ceo-spotlight";
 
 const testimonials = [
   {
@@ -340,6 +341,9 @@ export default function LandingPage() {
 
       {/* HERO SECTION (3D Atom / Orbital Ecosystem) */}
       <OrbitalEcosystemHero />
+
+      {/* FOUNDER & CEO SPOTLIGHT HERO */}
+      <FounderCeoSpotlight />
 
       {/* POLICY & SERVICE TRANSPARENCY NOTICE (As Requested) */}
       <section id="policies" className="py-8 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
@@ -756,12 +760,12 @@ export default function LandingPage() {
 
                 {/* Instagram Logo */}
                 <a
-                  href="https://www.instagram.com/adscalezen?stkn=aXg1amNieXJuMjQ0"
+                  href="https://www.instagram.com/adscalezen.online?cnvx=MWIwa3NvaXVvOHp2Mw=="
                   target="_blank"
                   rel="noopener noreferrer"
                   className="h-10 w-10 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 hover:opacity-90 text-white flex items-center justify-center shadow-sm shadow-rose-500/20 hover:scale-110 transition-all duration-200"
-                  aria-label="Instagram @adscalezen"
-                  title="Instagram: @adscalezen"
+                  aria-label="Instagram @adscalezen.online"
+                  title="Instagram: @adscalezen.online"
                 >
                   <InstagramIcon className="h-5 w-5 fill-white" />
                 </a>
@@ -800,7 +804,7 @@ export default function LandingPage() {
               <span>WhatsApp</span>
             </a>
             <a
-              href="https://www.instagram.com/adscalezen?stkn=aXg1amNieXJuMjQ0"
+              href="https://www.instagram.com/adscalezen.online?cnvx=MWIwa3NvaXVvOHp2Mw=="
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold transition-colors text-xs border border-rose-200"

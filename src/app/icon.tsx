@@ -20,8 +20,8 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#000000",
-          borderRadius: 8,
+          background: "#ffffff",
+          borderRadius: 10,
           overflow: "hidden",
         }}
       >

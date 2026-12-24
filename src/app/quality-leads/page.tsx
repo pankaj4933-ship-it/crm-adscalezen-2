@@ -16,6 +16,8 @@ import { PublicSiteShell } from '@/components/marketing/public-site-shell';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Input } from '@/components/ui/input';
+import { CopyCheckoutLinkButton } from '@/components/payments/copy-checkout-link-button';
 import { ServiceCheckoutDialog } from '@/components/payments/service-checkout-dialog';
 import { PaymentReceiptDialog } from '@/components/payments/payment-receipt-dialog';
 import {
@@ -30,6 +32,7 @@ import type { PaymentAuditProof, PersistProofResult } from '@/lib/payments/proof
 
 export default function QualityLeadsPage() {
   const [selectedPackage, setSelectedPackage] = useState<ServicePackage | null>(null);
+  const [referralCode, setReferralCode] = useState('');
   const [receiptProof, setReceiptProof] = useState<PaymentAuditProof | null>(null);
   const [receiptPersistence, setReceiptPersistence] = useState<PersistProofResult | null>(null);
   const [receiptOpen, setReceiptOpen] = useState(false);
@@ -94,6 +97,24 @@ export default function QualityLeadsPage() {
 
           {/* Packages Tab */}
           <TabsContent value="packages" className="space-y-8">
+            {/* Shareable Affiliate Checkout Link Generator Bar */}
+            <div className="max-w-xl mx-auto rounded-2xl bg-white border border-emerald-200 p-4 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div className="text-left flex-1">
+                <div className="text-xs font-bold text-emerald-900">
+                  Affiliate / Shareable Checkout Link Generator
+                </div>
+                <div className="text-[11px] text-slate-500">
+                  Optional referral code add karein, phir kisi bhi card par &ldquo;Copy Checkout Link&rdquo; dabayein.
+                </div>
+              </div>
+              <Input
+                value={referralCode}
+                onChange={(e) => setReferralCode(e.target.value)}
+                placeholder="Ref Code (optional)"
+                className="sm:w-44 h-9 rounded-xl bg-slate-50 border-slate-300 text-xs font-semibold text-slate-900"
+              />
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {QUALITY_LEADS_PACKAGES.map((pkg) => {
                 const breakdown = calculatePayableBreakdown(pkg.baseAmountInr);
@@ -173,6 +194,7 @@ export default function QualityLeadsPage() {
                       >
                         Buy {pkg.shortLabel} &bull; {formatInr(breakdown.totalPayable)}
                       </Button>
+                      <CopyCheckoutLinkButton packageId={pkg.id} referralCode={referralCode} />
                     </div>
                   </div>
                 );

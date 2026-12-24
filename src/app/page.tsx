@@ -153,7 +153,7 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
           {/* Brand Logo & Name */}
           <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <div className="relative h-11 w-11 shrink-0 rounded-xl overflow-hidden bg-white flex items-center justify-center shadow-md shadow-purple-500/20 group-hover:scale-105 transition-transform duration-200 border border-slate-200">
+            <div className="relative h-11 w-11 shrink-0 rounded-xl overflow-hidden bg-black flex items-center justify-center shadow-md shadow-purple-500/20 group-hover:scale-105 transition-transform duration-200 border border-slate-800">
               <img
                 src={ADSCALEZEN_LOGO_B64}
                 alt="AdScale Zen Logo"
@@ -765,7 +765,7 @@ export default function LandingPage() {
           {/* Col 1: Brand & Description */}
           <div className="md:col-span-4">
             <div className="flex items-center gap-2.5 mb-3">
-              <div className="relative h-9 w-9 rounded-lg overflow-hidden bg-white flex items-center justify-center border border-slate-200">
+              <div className="relative h-9 w-9 rounded-lg overflow-hidden bg-black flex items-center justify-center border border-slate-800">
                 <img
                   src={ADSCALEZEN_LOGO_B64}
                   alt="AdScale Zen Logo"

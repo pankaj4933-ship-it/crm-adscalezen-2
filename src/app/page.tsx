@@ -150,28 +150,28 @@ export default function LandingPage() {
 
       {/* Top Header Navigation */}
       <header className="sticky top-0 z-50 backdrop-blur-md bg-white/80 border-b border-slate-200/80 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
           {/* Brand Logo & Name */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative h-11 w-11 rounded-xl overflow-hidden bg-slate-950 flex items-center justify-center shadow-md shadow-purple-500/20 group-hover:scale-105 transition-transform duration-200 border border-slate-800">
+          <Link href="/" className="flex items-center gap-3 group shrink-0">
+            <div className="relative h-11 w-11 shrink-0 rounded-xl overflow-hidden bg-slate-950 flex items-center justify-center shadow-md shadow-purple-500/20 group-hover:scale-105 transition-transform duration-200 border border-slate-800">
               <img
                 src={ADSCALEZEN_LOGO_B64}
                 alt="AdScale Zen Logo"
                 className="h-full w-full object-contain p-0.5"
               />
             </div>
-            <div className="flex flex-col">
-              <span className="text-xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-indigo-950 to-purple-900 bg-clip-text text-transparent">
+            <div className="flex flex-col shrink-0">
+              <span className="text-xl font-extrabold tracking-tight whitespace-nowrap bg-gradient-to-r from-slate-900 via-indigo-950 to-purple-900 bg-clip-text text-transparent">
                 AdScale Zen
               </span>
-              <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest -mt-1">
+              <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest -mt-1 whitespace-nowrap">
                 Digital Growth Agency
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-600">
+          <nav className="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-600">
             <Link href="/" className="hover:text-purple-600 transition-colors whitespace-nowrap">
               Home
             </Link>
@@ -180,9 +180,6 @@ export default function LandingPage() {
             </Link>
             <Link href="/quality-leads" className="hover:text-purple-600 transition-colors whitespace-nowrap">
               Quality Leads Buying
-            </Link>
-            <Link href="/about" className="hover:text-purple-600 transition-colors whitespace-nowrap">
-              About Us
             </Link>
             <Link href="/subscription" className="hover:text-purple-600 transition-colors whitespace-nowrap">
               Pricing
@@ -193,15 +190,7 @@ export default function LandingPage() {
           </nav>
 
           {/* Right Action CTAs */}
-          <div className="hidden sm:flex items-center gap-2.5">
-            <Link href="/login">
-              <Button
-                variant="ghost"
-                className="text-slate-700 hover:text-purple-700 hover:bg-purple-50 font-medium text-sm px-3"
-              >
-                Login
-              </Button>
-            </Link>
+          <div className="hidden sm:flex items-center gap-2.5 shrink-0">
             <a
               href="https://crm.adscalezen.online"
               target="_blank"
@@ -209,7 +198,7 @@ export default function LandingPage() {
               className="inline-flex"
             >
               <Button
-                className="group relative overflow-hidden bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 hover:from-emerald-500 hover:via-emerald-400 hover:to-teal-500 text-white font-semibold text-sm shadow-md shadow-emerald-600/25 hover:shadow-lg hover:shadow-emerald-600/35 px-4 flex items-center gap-2 border border-emerald-400/40 rounded-xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                className="group relative overflow-hidden bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 hover:from-emerald-500 hover:via-emerald-400 hover:to-teal-500 text-white font-semibold text-sm shadow-md shadow-emerald-600/25 hover:shadow-lg hover:shadow-emerald-600/35 px-4 flex items-center gap-2 border border-emerald-400/40 rounded-xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap"
               >
                 <WhatsAppIcon className="h-4 w-4 fill-white shrink-0" />
                 <span>WhatsApp API Dashboard</span>
@@ -217,8 +206,8 @@ export default function LandingPage() {
               </Button>
             </a>
             <Link href="/dashboard">
-              <Button className="bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 hover:from-purple-700 hover:via-indigo-700 hover:to-blue-700 text-white font-semibold text-sm shadow-md shadow-indigo-500/20 px-3.5 rounded-xl">
-                Access Dashboard
+              <Button className="bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 hover:from-purple-700 hover:via-indigo-700 hover:to-blue-700 text-white font-semibold text-sm shadow-md shadow-indigo-500/20 px-4 rounded-xl whitespace-nowrap">
+                Api Dashboard
               </Button>
             </Link>
           </div>
@@ -347,7 +336,7 @@ export default function LandingPage() {
               </div>
               <Link href="/dashboard" onClick={() => setMobileMenuOpen(false)}>
                 <Button className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold rounded-xl">
-                  Access Dashboard
+                  Api Dashboard
                 </Button>
               </Link>
             </div>

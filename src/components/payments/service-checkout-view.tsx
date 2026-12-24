@@ -18,7 +18,6 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { ADSCALEZEN_LOGO_B64 } from '@/lib/brand-assets';
 import {
   TERMS_VERSION,
   calculatePayableBreakdown,
@@ -242,12 +241,12 @@ export function ServiceCheckoutView({ pkg, referralCode }: ServiceCheckoutViewPr
           <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/10 blur-2xl" />
           <div className="relative flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-xl bg-black p-0.5 shadow-md shrink-0 flex items-center justify-center overflow-hidden border border-white/20">
-                <img
-                  src={ADSCALEZEN_LOGO_B64}
-                  alt="AdScale Zen"
-                  className="h-full w-full object-contain"
-                />
+              <div className="h-12 w-12 rounded-xl bg-white/15 border border-white/20 shadow-md shrink-0 flex items-center justify-center">
+                {isMetaAds ? (
+                  <Megaphone className="h-6 w-6 text-white" />
+                ) : (
+                  <Target className="h-6 w-6 text-white" />
+                )}
               </div>
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-wider text-white/80">
@@ -433,6 +432,19 @@ export function ServiceCheckoutView({ pkg, referralCode }: ServiceCheckoutViewPr
         proof={receiptProof}
         persistence={receiptPersistence}
       />
+
+      {/* Floating WhatsApp Support Button (matching reference layout) */}
+      <a
+        href={`https://wa.me/919166763655?text=${encodeURIComponent(
+          `Hello, I need help with checkout for ${pkg.name}`
+        )}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp Support"
+        className="fixed bottom-5 right-5 z-40 h-12 w-12 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl shadow-emerald-600/30 flex items-center justify-center transition-transform hover:scale-105"
+      >
+        <Phone className="h-5 w-5" />
+      </a>
     </div>
   );
 }

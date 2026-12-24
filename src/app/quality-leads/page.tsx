@@ -111,8 +111,17 @@ export default function QualityLeadsPage() {
                 value={referralCode}
                 onChange={(e) => setReferralCode(e.target.value)}
                 placeholder="Ref Code (optional)"
-                className="sm:w-44 h-9 rounded-xl bg-slate-50 border-slate-300 text-xs font-semibold text-slate-900"
+                className="sm:w-40 h-9 rounded-xl bg-slate-50 border-slate-300 text-xs font-semibold text-slate-900"
               />
+              <Link href="/payment-links" className="shrink-0">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-9 rounded-xl border-emerald-300 text-emerald-700 hover:bg-emerald-50 text-xs font-bold"
+                >
+                  All Links
+                </Button>
+              </Link>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

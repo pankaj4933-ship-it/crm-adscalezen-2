@@ -113,8 +113,17 @@ export default function MetaAdsSetupPage() {
                 value={referralCode}
                 onChange={(e) => setReferralCode(e.target.value)}
                 placeholder="Ref Code (optional)"
-                className="sm:w-44 h-9 rounded-xl bg-slate-50 border-slate-300 text-xs font-semibold text-slate-900"
+                className="sm:w-40 h-9 rounded-xl bg-slate-50 border-slate-300 text-xs font-semibold text-slate-900"
               />
+              <Link href="/payment-links" className="shrink-0">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-9 rounded-xl border-purple-300 text-purple-700 hover:bg-purple-50 text-xs font-bold"
+                >
+                  All Links
+                </Button>
+              </Link>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">

@@ -21,7 +21,7 @@ export function PublicSiteShell({ activePath = '', children }: PublicSiteShellPr
       : 'hover:text-purple-600 transition-colors whitespace-nowrap';
 
   return (
-    <div className="min-h-screen bg-slate-50/60 text-slate-900 selection:bg-purple-500/20 selection:text-purple-900 font-sans">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 selection:bg-purple-500/20 selection:text-purple-900 font-sans">
       {/* Background Mesh */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[850px] h-[520px] bg-gradient-to-tr from-purple-200/40 via-indigo-100/50 to-blue-200/30 blur-[130px] rounded-full" />

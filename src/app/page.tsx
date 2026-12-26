@@ -29,6 +29,7 @@ import {
   ScrollReveal,
   ServiceAnimatedWidget,
 } from "@/components/marketing/scroll-animations";
+import { PartnerLogosStrip } from "@/components/marketing/partner-logos-strip";
 
 const testimonials = [
   {
@@ -140,7 +141,7 @@ export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-slate-50/60 text-slate-900 selection:bg-purple-500/20 selection:text-purple-900 font-sans">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 selection:bg-purple-500/20 selection:text-purple-900 font-sans">
       {/* Background Gradient Mesh */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[850px] h-[550px] bg-gradient-to-tr from-purple-200/40 via-indigo-100/50 to-blue-200/30 blur-[130px] rounded-full" />
@@ -352,23 +353,9 @@ export default function LandingPage() {
         <OrbitalEcosystemHero />
       </div>
 
-      {/* PARTNER & PLATFORM LOGOS STRIP (Transparent, Single Line) */}
+      {/* PARTNER & PLATFORM LOGOS STRIP (Transparent Vector, Single Line) */}
       <ScrollReveal>
-        <section
-          aria-label="Platform and Partner Ecosystem"
-          className="py-4 sm:py-6 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
-        >
-          <div className="flex items-center justify-center">
-            <Image
-              src="/partner-logos-strip.png"
-              alt="Meta Business Partner, Google Ads, YouTube, Canva, LinkedIn"
-              width={1326}
-              height={157}
-              className="w-full max-w-4xl h-auto object-contain select-none"
-              priority
-            />
-          </div>
-        </section>
+        <PartnerLogosStrip />
       </ScrollReveal>
 
       {/* FOUNDER & CEO SPOTLIGHT HERO */}

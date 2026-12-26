@@ -24,6 +24,11 @@ import { Button } from "@/components/ui/button";
 import { ADSCALEZEN_LOGO_B64 } from "@/lib/brand-assets";
 import { OrbitalEcosystemHero } from "@/components/marketing/orbital-ecosystem-hero";
 import { FounderCeoSpotlight } from "@/components/marketing/founder-ceo-spotlight";
+import {
+  FloatingScrollNav,
+  ScrollReveal,
+  ServiceAnimatedWidget,
+} from "@/components/marketing/scroll-animations";
 
 const testimonials = [
   {
@@ -339,31 +344,43 @@ export default function LandingPage() {
         )}
       </header>
 
+      {/* Floating Scroll Progress Nav (inspired by reference video) */}
+      <FloatingScrollNav />
+
       {/* HERO SECTION (3D Atom / Orbital Ecosystem) */}
-      <OrbitalEcosystemHero />
+      <div id="hero">
+        <OrbitalEcosystemHero />
+      </div>
 
       {/* PARTNER & PLATFORM LOGOS STRIP (Transparent, Single Line) */}
-      <section
-        aria-label="Platform and Partner Ecosystem"
-        className="py-4 sm:py-6 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
-      >
-        <div className="flex items-center justify-center">
-          <Image
-            src="/partner-logos-strip.png"
-            alt="Meta Business Partner, Google Ads, YouTube, Canva, LinkedIn"
-            width={1326}
-            height={157}
-            className="w-full max-w-4xl h-auto object-contain select-none"
-            priority
-          />
-        </div>
-      </section>
+      <ScrollReveal>
+        <section
+          aria-label="Platform and Partner Ecosystem"
+          className="py-4 sm:py-6 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
+        >
+          <div className="flex items-center justify-center">
+            <Image
+              src="/partner-logos-strip.png"
+              alt="Meta Business Partner, Google Ads, YouTube, Canva, LinkedIn"
+              width={1326}
+              height={157}
+              className="w-full max-w-4xl h-auto object-contain select-none"
+              priority
+            />
+          </div>
+        </section>
+      </ScrollReveal>
 
       {/* FOUNDER & CEO SPOTLIGHT HERO */}
-      <FounderCeoSpotlight />
+      <ScrollReveal delay={80}>
+        <div id="founder">
+          <FounderCeoSpotlight />
+        </div>
+      </ScrollReveal>
 
       {/* POLICY & SERVICE TRANSPARENCY NOTICE (As Requested) */}
-      <section id="policies" className="py-8 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+      <ScrollReveal>
+        <section id="policies" className="py-8 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
         <div className="rounded-2xl bg-white border border-slate-200/90 p-6 sm:p-8 shadow-sm">
           <div className="flex items-start gap-4">
             <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
@@ -387,56 +404,76 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+      </ScrollReveal>
 
-      {/* SERVICES SECTION */}
-      <section id="services" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold uppercase tracking-wider mb-3">
-            Our Core Expertise
+      {/* SERVICES SECTION (Alternating 3D Animated Showcase Cards matching reference video) */}
+      <section id="services" className="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <ScrollReveal>
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold uppercase tracking-wider mb-3">
+              Our Core Expertise
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Integrated Solutions Built for Real Results
+            </h2>
+            <p className="mt-4 text-base text-slate-600">
+              From smart messaging infrastructure to business workflow automation, we engineer digital tools that eliminate friction.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Integrated Solutions Built for Real Results
-          </h2>
-          <p className="mt-4 text-base text-slate-600">
-            From smart messaging infrastructure to business workflow automation, we engineer digital tools that eliminate friction.
-          </p>
-        </div>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="space-y-8">
           {servicesList.map((service, index) => {
             const Icon = service.icon;
+            const reverse = index % 2 === 1;
             return (
-              <div
-                key={index}
-                className="group rounded-2xl bg-white border border-slate-200/90 p-7 shadow-xs hover:shadow-xl hover:border-purple-300 transition-all duration-300 flex flex-col justify-between text-left"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition-colors duration-200">
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
-                      {service.badge}
-                    </span>
+              <ScrollReveal key={service.title} delay={(index % 3) * 80}>
+                <div className="group rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 shadow-sm hover:shadow-xl hover:border-purple-300 transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+                  {/* Animated 3D Side Widget */}
+                  <div
+                    className={`lg:col-span-6 ${
+                      reverse ? 'lg:order-2' : 'lg:order-1'
+                    }`}
+                  >
+                    <ServiceAnimatedWidget index={index} />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-purple-700 transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {service.desc}
-                  </p>
+
+                  {/* Unchanged Service Copy & Badge */}
+                  <div
+                    className={`lg:col-span-6 text-left flex flex-col justify-between ${
+                      reverse ? 'lg:order-1' : 'lg:order-2'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition-colors duration-200 shrink-0">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-purple-50 text-purple-700 border border-purple-200">
+                          {service.badge}
+                        </span>
+                      </div>
+                      <h3 className="text-2xl font-extrabold text-slate-900 mb-3 group-hover:text-purple-700 transition-colors">
+                        {service.title}
+                      </h3>
+                      <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        {service.desc}
+                      </p>
+                    </div>
+                    <div className="mt-6 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-purple-600 group-hover:translate-x-1 transition-transform">
+                      <span>Learn more</span>
+                      <ChevronRight className="h-4 w-4 ml-0.5" />
+                    </div>
+                  </div>
                 </div>
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-purple-600 group-hover:translate-x-1 transition-transform">
-                  <span>Learn more</span>
-                  <ChevronRight className="h-4 w-4 ml-0.5" />
-                </div>
-              </div>
+              </ScrollReveal>
             );
           })}
         </div>
       </section>
 
       {/* ABOUT AGENCY SECTION */}
+      <ScrollReveal>
       <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-200/80">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 text-left">
@@ -503,8 +540,10 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+      </ScrollReveal>
 
       {/* TESTIMONIALS SECTION */}
+      <ScrollReveal>
       <section id="testimonials" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-200/80">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-3">
@@ -563,8 +602,10 @@ export default function LandingPage() {
           ))}
         </div>
       </section>
+      </ScrollReveal>
 
       {/* CONTACT SECTION */}
+      <ScrollReveal>
       <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-200/80">
         <div className="max-w-4xl mx-auto rounded-3xl bg-gradient-to-tr from-purple-900 via-indigo-900 to-slate-900 text-white p-8 sm:p-12 shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 right-0 -mt-10 -mr-10 w-72 h-72 bg-purple-500/20 blur-3xl rounded-full" />
@@ -620,6 +661,7 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+      </ScrollReveal>
 
       {/* FOOTER */}
       <footer className="border-t border-slate-200 bg-white py-14 px-4 sm:px-6 lg:px-8">

@@ -342,6 +342,23 @@ export default function LandingPage() {
       {/* HERO SECTION (3D Atom / Orbital Ecosystem) */}
       <OrbitalEcosystemHero />
 
+      {/* PARTNER & PLATFORM LOGOS STRIP (Transparent, Single Line) */}
+      <section
+        aria-label="Platform and Partner Ecosystem"
+        className="py-4 sm:py-6 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
+      >
+        <div className="flex items-center justify-center">
+          <Image
+            src="/partner-logos-strip.png"
+            alt="Meta Business Partner, Google Ads, YouTube, Canva, LinkedIn"
+            width={1326}
+            height={157}
+            className="w-full max-w-4xl h-auto object-contain select-none"
+            priority
+          />
+        </div>
+      </section>
+
       {/* FOUNDER & CEO SPOTLIGHT HERO */}
       <FounderCeoSpotlight />
 

@@ -34,13 +34,16 @@ import { encrypt } from '@/lib/whatsapp/encryption'
 
 const META_GRAPH_API = 'https://graph.facebook.com/v23.0'
 
-let _adminClient: any = null
+let _adminClient: ReturnType<typeof createAdminClient> | null = null
 function supabaseAdmin() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!url || !serviceKey) {
+    console.warn('[Meta OAuth] SUPABASE_SERVICE_ROLE_KEY not available at runtime; falling back to session client.')
+    return null
+  }
   if (!_adminClient) {
-    _adminClient = createAdminClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
-    )
+    _adminClient = createAdminClient(url, serviceKey)
   }
   return _adminClient
 }
@@ -283,15 +286,18 @@ async function processAndSaveConnection(params: {
   }
 
   // Check if another account has already claimed this phone number
-  const { data: claimed } = await supabaseAdmin()
-    .from('whatsapp_config')
-    .select('account_id')
-    .eq('phone_number_id', phoneNumberId)
-    .neq('account_id', accountId)
-    .maybeSingle()
+  const adminClient = supabaseAdmin()
+  if (adminClient) {
+    const { data: claimed } = await adminClient
+      .from('whatsapp_config')
+      .select('account_id')
+      .eq('phone_number_id', phoneNumberId)
+      .neq('account_id', accountId)
+      .maybeSingle()
 
-  if (claimed) {
-    throw new Error('This WhatsApp phone number is already linked to another workspace.')
+    if (claimed) {
+      throw new Error('This WhatsApp phone number is already linked to another workspace.')
+    }
   }
 
   // Encrypt access token
@@ -365,8 +371,9 @@ async function processAndSaveConnection(params: {
       updated_at: new Date().toISOString(),
     }))
 
+    const dbClient = supabaseAdmin() ?? supabase
     for (const numRow of numbersToInsert) {
-      await supabaseAdmin()
+      await dbClient
         .from('whatsapp_phone_numbers')
         .upsert(numRow, { onConflict: 'account_id,phone_number_id' })
     }

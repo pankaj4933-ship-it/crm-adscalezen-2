@@ -6,6 +6,10 @@ import { ExternalLink, Mail, Menu, Phone, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { WhatsAppIcon } from '@/components/icons/whatsapp-icon';
 import { ADSCALEZEN_LOGO_B64 } from '@/lib/brand-assets';
+import {
+  SocialBottomBadges,
+  SocialIconGrid,
+} from '@/components/marketing/social-links-row';
 
 interface PublicSiteShellProps {
   activePath?: string;
@@ -252,6 +256,13 @@ export function PublicSiteShell({ activePath = '', children }: PublicSiteShellPr
                 Founder, AdScale Zen
               </div>
             </div>
+
+            <div className="mt-4">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                Connect With Us
+              </div>
+              <SocialIconGrid />
+            </div>
           </div>
         </div>
 
@@ -270,6 +281,7 @@ export function PublicSiteShell({ activePath = '', children }: PublicSiteShellPr
               Terms &amp; Conditions
             </Link>
           </div>
+          <SocialBottomBadges />
         </div>
       </footer>
     </div>

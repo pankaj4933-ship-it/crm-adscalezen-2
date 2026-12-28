@@ -103,45 +103,78 @@ async function exchangeCodeForToken(
     throw new Error('META_APP_ID or META_APP_SECRET is not configured on server.')
   }
 
+  const configuredRedirectUri =
+    cleanEnvValue(process.env.META_OAUTH_REDIRECT_URI, 'META_OAUTH_REDIRECT_URI') ||
+    (origin ? `${origin}/api/auth/meta/callback` : DEFAULT_META_OAUTH_REDIRECT_URI)
+
   /**
-   * CRITICAL: redirect_uri MUST match what Meta used when it issued the code.
-   * - FB.login() JS SDK popup → always uses Facebook's internal success URL
-   * - Browser OAuth redirect → uses our configured callback URL
+   * CRITICAL: Different Meta App / Facebook Login for Business configs accept different
+   * redirect_uri values when exchanging an FB.login() JS SDK `code`:
+   *   1. Omitted redirect_uri (standard for JS SDK popup code flow)
+   *   2. Our configured callback URL (e.g. https://adscalezen.online/api/auth/meta/callback)
+   *   3. Facebook's legacy SDK success URL (https://www.facebook.com/connect/login_success.html)
+   *
+   * Trying them in order avoids "Can't load URL: The domain of this URL isn't included
+   * in the app's domains" errors right after Embedded Signup finishes.
    */
-  const redirectUri =
+  const candidates: Array<string | null> =
     source === 'sdk'
-      ? FB_SDK_REDIRECT_URI
-      : cleanEnvValue(process.env.META_OAUTH_REDIRECT_URI, 'META_OAUTH_REDIRECT_URI') ||
-        (origin ? `${origin}/api/auth/meta/callback` : DEFAULT_META_OAUTH_REDIRECT_URI)
+      ? [null, configuredRedirectUri, FB_SDK_REDIRECT_URI]
+      : [configuredRedirectUri]
 
-  console.log(`[Meta OAuth] Exchanging code via ${source} flow with redirect_uri: ${redirectUri}`)
+  let lastError: { type?: string; code?: number; message?: string; redirectUri: string | null } | null = null
 
-  const params = new URLSearchParams({
-    client_id: appId,
-    client_secret: appSecret,
-    redirect_uri: redirectUri,
-    code,
-  })
-
-  const tokenRes = await fetch(`${META_GRAPH_API}/oauth/access_token?${params.toString()}`, {
-    method: 'GET',
-    headers: { Accept: 'application/json' },
-  })
-
-  const tokenData = await tokenRes.json()
-
-  if (tokenData.error || !tokenData.access_token) {
-    console.error('[Meta OAuth Error] Code exchange failed:', {
-      source,
-      redirectUri,
-      errorType: tokenData.error?.type,
-      errorCode: tokenData.error?.code,
-      errorMessage: tokenData.error?.message,
+  for (const redirectUri of candidates) {
+    const params = new URLSearchParams({
+      client_id: appId,
+      client_secret: appSecret,
+      code,
     })
-    throw new Error(tokenData.error?.message || 'Meta did not return an access token.')
+    if (redirectUri) {
+      params.set('redirect_uri', redirectUri)
+    }
+
+    console.log(
+      `[Meta OAuth] Exchanging code via ${source} flow with redirect_uri: ${redirectUri ?? '(omitted)'}`
+    )
+
+    const tokenRes = await fetch(`${META_GRAPH_API}/oauth/access_token?${params.toString()}`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+    })
+
+    const tokenData = await tokenRes.json()
+
+    if (!tokenData.error && tokenData.access_token) {
+      return tokenData.access_token as string
+    }
+
+    lastError = {
+      type: tokenData.error?.type,
+      code: tokenData.error?.code,
+      message: tokenData.error?.message,
+      redirectUri,
+    }
+
+    console.warn('[Meta OAuth] Token exchange candidate failed:', lastError)
+
+    // Only retry next redirect_uri candidate on redirect/domain errors
+    const msg = String(tokenData.error?.message || '').toLowerCase()
+    const isRedirectOrDomainError =
+      msg.includes('redirect_uri') ||
+      msg.includes('domain') ||
+      msg.includes("can't load url") ||
+      msg.includes('valid oauth') ||
+      tokenData.error?.code === 100 ||
+      tokenData.error?.code === 191
+
+    if (!isRedirectOrDomainError) {
+      break
+    }
   }
 
-  return tokenData.access_token as string
+  console.error('[Meta OAuth Error] Code exchange failed for all candidates:', lastError)
+  throw new Error(lastError?.message || 'Meta did not return an access token.')
 }
 
 /**

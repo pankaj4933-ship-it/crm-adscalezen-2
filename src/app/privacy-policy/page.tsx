@@ -15,10 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
 import { ADSCALEZEN_LOGO_B64 } from "@/lib/brand-assets";
-import {
-  SocialBottomBadges,
-  SocialIconGrid,
-} from "@/components/marketing/social-links-row";
+import { SocialIconGrid } from "@/components/marketing/social-links-row";
 
 export default function PrivacyPolicyPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -431,7 +428,6 @@ export default function PrivacyPolicyPage() {
             <span>•</span>
             <Link href="/terms-and-conditions" className="hover:text-slate-700 transition-colors">Terms &amp; Conditions</Link>
           </div>
-          <SocialBottomBadges />
         </div>
       </footer>
     </div>

@@ -6,10 +6,7 @@ import { ExternalLink, Mail, Menu, Phone, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { WhatsAppIcon } from '@/components/icons/whatsapp-icon';
 import { ADSCALEZEN_LOGO_B64 } from '@/lib/brand-assets';
-import {
-  SocialBottomBadges,
-  SocialIconGrid,
-} from '@/components/marketing/social-links-row';
+import { SocialIconGrid } from '@/components/marketing/social-links-row';
 
 interface PublicSiteShellProps {
   activePath?: string;
@@ -281,7 +278,6 @@ export function PublicSiteShell({ activePath = '', children }: PublicSiteShellPr
               Terms &amp; Conditions
             </Link>
           </div>
-          <SocialBottomBadges />
         </div>
       </footer>
     </div>

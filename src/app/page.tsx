@@ -30,10 +30,7 @@ import {
   ServiceAnimatedWidget,
 } from "@/components/marketing/scroll-animations";
 import { PartnerLogosStrip } from "@/components/marketing/partner-logos-strip";
-import {
-  SocialBottomBadges,
-  SocialIconGrid,
-} from "@/components/marketing/social-links-row";
+import { SocialIconGrid } from "@/components/marketing/social-links-row";
 
 const testimonials = [
   {
@@ -810,8 +807,7 @@ export default function LandingPage() {
               Terms &amp; Conditions
             </Link>
           </div>
-          {/* Bottom Social Badges */}
-          <SocialBottomBadges />
+          {/* Bottom Social Badges removed — kept under Connect With Us */}
         </div>
       </footer>
 

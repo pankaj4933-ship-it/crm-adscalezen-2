@@ -6,6 +6,7 @@ import {
   Download,
   FileText,
   Mail,
+  MessageCircle,
   Printer,
   ShieldCheck,
 } from 'lucide-react';
@@ -21,6 +22,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { formatInr } from '@/lib/payments/config';
 import { triggerInvoicePdfDownload } from '@/lib/payments/pdf-invoice';
+import { buildWhatsAppPaymentSlipUrl } from '@/lib/payments/whatsapp-slip';
 import {
   proofToInvoiceData,
   type PaymentAuditProof,
@@ -188,6 +190,18 @@ export function PaymentReceiptDialog({
           )}
 
           {/* Action Buttons */}
+          <a
+            href={buildWhatsAppPaymentSlipUrl(proof)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block w-full"
+          >
+            <Button className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold gap-2 h-11 rounded-xl shadow-md shadow-emerald-600/20">
+              <MessageCircle className="h-4 w-4" />
+              Send Payment Slip on WhatsApp (+91 9166763655)
+            </Button>
+          </a>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
             <Button
               onClick={handleDownloadPdf}

@@ -7,6 +7,7 @@ import {
   BadgeCheck,
   BookOpen,
   CheckCircle2,
+  ExternalLink,
   GraduationCap,
   Mail,
   Megaphone,
@@ -236,29 +237,46 @@ export function OrbitalEcosystemHero() {
             Performance-driven Meta Ads setup, targeted lead buying, WhatsApp Cloud API automation, and growth services designed around your business goals.
           </p>
 
-          <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
-            <Link href="/meta-ads-setup">
-              <Button className="w-full sm:w-auto h-12 px-6 text-sm bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-bold shadow-lg shadow-indigo-500/25 rounded-xl flex items-center justify-center gap-2">
-                <span>Meta Ads Setup</span>
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-            <Link href="/quality-leads">
-              <Button
-                variant="outline"
-                className="w-full sm:w-auto h-12 px-6 text-sm border-emerald-300 bg-emerald-50/70 hover:bg-emerald-100/70 text-emerald-800 font-bold rounded-xl"
+          <div className="mt-7 space-y-3 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+              <Link href="/meta-ads-setup">
+                <Button className="w-full sm:w-auto h-12 px-6 text-sm bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-bold shadow-lg shadow-indigo-500/25 rounded-xl flex items-center justify-center gap-2">
+                  <span>Meta Ads Setup</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+              <Link href="/quality-leads">
+                <Button
+                  variant="outline"
+                  className="w-full sm:w-auto h-12 px-6 text-sm border-emerald-300 bg-emerald-50/70 hover:bg-emerald-100/70 text-emerald-800 font-bold rounded-xl"
+                >
+                  Cold Leads Buying
+                </Button>
+              </Link>
+              <Link href="/signup">
+                <Button
+                  variant="outline"
+                  className="w-full sm:w-auto h-12 px-5 text-sm border-slate-300 hover:border-purple-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold rounded-xl shadow-xs"
+                >
+                  Get Started
+                </Button>
+              </Link>
+            </div>
+
+            <div className="flex items-center">
+              <a
+                href="https://crm.adscalezen.online"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto"
               >
-                Cold Leads Buying
-              </Button>
-            </Link>
-            <Link href="/signup">
-              <Button
-                variant="outline"
-                className="w-full sm:w-auto h-12 px-5 text-sm border-slate-300 hover:border-purple-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold rounded-xl shadow-xs"
-              >
-                Get Started
-              </Button>
-            </Link>
+                <Button className="w-full sm:w-auto h-12 px-6 text-sm bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold shadow-lg shadow-emerald-600/25 rounded-xl flex items-center justify-center gap-2 border border-emerald-400/40">
+                  <MessageSquare className="h-4 w-4 shrink-0" />
+                  <span>WhatsApp API (CRM Dashboard)</span>
+                  <ExternalLink className="h-3.5 w-3.5 opacity-85" />
+                </Button>
+              </a>
+            </div>
           </div>
 
           <div className="mt-7 p-4 rounded-2xl bg-white/90 border border-slate-200/90 shadow-sm w-full max-w-lg">

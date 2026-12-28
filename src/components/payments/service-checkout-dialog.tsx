@@ -31,6 +31,7 @@ import {
   type ServicePackage,
 } from '@/lib/payments/config';
 import type { PaymentAuditProof, PersistProofResult } from '@/lib/payments/proof';
+import { buildWhatsAppPaymentSlipUrl } from '@/lib/payments/whatsapp-slip';
 import { ConsentCheckbox } from './consent-checkbox';
 
 interface RazorpayHandlerResponse {
@@ -201,6 +202,14 @@ export function ServiceCheckoutDialog({
 
             onClose();
             onSuccess(verifyData.proof, verifyData.persistence);
+
+            if (verifyData.proof) {
+              const waUrl = buildWhatsAppPaymentSlipUrl(verifyData.proof);
+              const win = window.open(waUrl, '_blank', 'noopener,noreferrer');
+              if (!win) {
+                window.location.href = waUrl;
+              }
+            }
           } catch {
             toast.dismiss(verifying);
             toast.error('Network error while verifying payment.');
